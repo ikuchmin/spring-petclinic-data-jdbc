@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AmplicodeDatabaseMigrationSettings" lastSelectedDirectory="db/changelog/postgres/#date(&quot;yyyy&quot;)/#date(&quot;MM&quot;)" mainChangeLogDir="db/changelog/postgres/#date(&quot;yyyy&quot;)/#date(&quot;MM&quot;)" />
+  <component name="AmplicodeLiquibaseChangesConfig">
+    <exclude-change idName="fk_pet_on_owner" tagName="dropForeignKeyConstraint" />
+    <exclude-change idName="fk_pet_on_type" tagName="dropForeignKeyConstraint" />
+  </component>
+  <component name="AmplicodePersistenceUnitSettings">
+    <persistence-units>
+      <persistence-unit name="Default" defaultIncludeChangeLogFile="src/main/resources/db/changelog/postgres/db.changelog-master.xml">
+        <packages>
+          <package value="org.springframework.samples.petclinic" />
+        </packages>
+      </persistence-unit>
+    </persistence-units>
+  </component>
+</project>
