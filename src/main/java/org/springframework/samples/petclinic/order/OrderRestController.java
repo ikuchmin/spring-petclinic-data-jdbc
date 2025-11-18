@@ -27,5 +27,12 @@ public class OrderRestController {
         Page<OrderMinimalDto> orderMinimalDtoPage = orders.map(orderMapper::toOrderMinimalDto);
         return new PagedModel<>(orderMinimalDtoPage);
     }
+
+    @PostMapping
+    public OrderDto create(@RequestBody OrderCreateRequestDto orderCreateRequestDto) {
+        Order order = orderMapper.toEntity(orderCreateRequestDto);
+        Order resultOrder = orderRepository.save(order);
+        return orderMapper.toOrderDto(resultOrder, new OrderMapper.OrderDtoLoadedContext(null, List.of(), List.of()));
+    }
 }
 
