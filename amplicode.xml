@@ -6,13 +6,12 @@
   </component>
   <component name="AmplicodeLiquibaseChangesConfig">
     <exclude-change idName="fk_pet_on_owner" tagName="dropForeignKeyConstraint" />
-    <exclude-change idName="fk_pet_on_type" tagName="dropForeignKeyConstraint" />
     <exclude-change idName="FK_PET_ON_OWNER" tagName="addForeignKeyConstraint" />
     <exclude-change idName="IDX_PET_ON_OWNER" tagName="createIndex" />
   </component>
   <component name="AmplicodePersistenceUnitSettings">
     <persistence-units>
-      <persistence-unit name="Default" defaultIncludeChangeLogFile="src/main/resources/db/changelog/postgres/db.changelog-master.xml">
+      <persistence-unit moduleName="spring-petclinic-data-jdbc" name="Default" defaultIncludeChangeLogFile="src/main/resources/db/changelog/postgres/db.changelog-master.xml">
         <packages>
           <package value="org.springframework.samples.petclinic" />
         </packages>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.29.xsd"
+    objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1763642470227-1" author="ikuchmin (generated)">
+        <createTable tableName="product">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_product"/>
+            </column>
+            <column name="name" type="VARCHAR"/>
+            <column name="price" type="DECIMAL"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1763642470227-2" author="ikuchmin (generated)">
+        <createTable tableName="visit">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_visit"/>
+            </column>
+            <column name="date" type="DATE"/>
+            <column name="description" type="VARCHAR"/>
+            <column name="pet_id" type="INT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1763642470227-3" author="ikuchmin (generated)">
+        <addForeignKeyConstraint baseColumnNames="pet_id" baseTableName="visit" constraintName="FK_VISIT_ON_PET"
+                                 referencedColumnNames="id" referencedTableName="pet"/>
+
+        <createIndex indexName="IDX_VISIT_ON_PET" tableName="visit">
+            <column name="pet_id"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>
