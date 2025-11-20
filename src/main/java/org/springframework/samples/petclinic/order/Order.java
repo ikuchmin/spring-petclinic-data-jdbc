@@ -40,6 +40,17 @@ public class Order {
     @LastModifiedDate
     private Instant lastModifiedDate;
 
+    @Column("order_status")
+    private OrderStatus orderStatus = OrderStatus.NEW;
+
+    public OrderStatus getOrderStatus() {
+        return orderStatus;
+    }
+
+    public void setOrderStatus(OrderStatus orderStatus) {
+        this.orderStatus = orderStatus;
+    }
+
     public Integer getPet_id() {
         return pet_id;
     }
