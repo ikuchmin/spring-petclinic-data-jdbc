@@ -26,7 +26,6 @@ import org.springframework.data.jdbc.repository.config.EnableJdbcAuditing;
  *
  */
 @SpringBootApplication
-@EnableJdbcAuditing
 public class PetClinicApplication {
 
 	public static void main(String[] args) {
