@@ -7,7 +7,4 @@
 
     <include file="db/changelog/postgres/2025/01/20-01-add_pet.xml"/>
     <include file="/db/changelog/postgres/2025/01/20-01-add_vet.xml"/>
-    <include file="db/changelog/postgres/2025/11/17-01-changelog.xml"/>
-    <include file="db/changelog/postgres/2025/11/20-01-changelog.xml"/>
-    <include file="db/changelog/postgres/2025/11/20-02-changelog.xml"/>
 </databaseChangeLog>
