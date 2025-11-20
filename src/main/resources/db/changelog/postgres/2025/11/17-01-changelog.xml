@@ -61,7 +61,7 @@
     </changeSet>
     <changeSet id="1763393068283-6" author="ikuchmin (generated)">
         <createTable tableName="visit">
-            <column autoIncrement="true" name="id" type="BIGINT">
+            <column autoIncrement="true" name="id" type="BIGINT" startWith="5">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="pk_visit"/>
             </column>
             <column name="date" type="DATE"/>

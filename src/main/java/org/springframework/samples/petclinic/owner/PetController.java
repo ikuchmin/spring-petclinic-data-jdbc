@@ -40,22 +40,22 @@ import org.springframework.web.bind.annotation.RequestMapping;
 class PetController {
 
 	private static final String VIEWS_PETS_CREATE_OR_UPDATE_FORM = "pets/createOrUpdatePetForm";
-	private final PetRepository pets;
-	private final OwnerRepository owners;
+	private final PetRepository petRepository;
+	private final OwnerRepository ownerRepository;
 
-	public PetController(PetRepository pets, OwnerRepository owners) {
-		this.pets = pets;
-		this.owners = owners;
+	public PetController(PetRepository petRepository, OwnerRepository ownerRepository) {
+		this.petRepository = petRepository;
+		this.ownerRepository = ownerRepository;
 	}
 
 	@ModelAttribute("types")
 	public Collection<PetType> populatePetTypes() {
-		return this.pets.findPetTypes();
+		return this.petRepository.findPetTypes();
 	}
 
 	@ModelAttribute("owner")
 	public Owner findOwner(@PathVariable("ownerId") int ownerId) {
-		return this.owners.findById(ownerId);
+		return this.ownerRepository.findById(ownerId);
 	}
 
 	@InitBinder("owner")
@@ -71,7 +71,7 @@ class PetController {
 	@GetMapping("/pets/new")
 	public String initCreationForm(Owner owner, ModelMap model) {
 		var pet = new Pet();
-		pet.setOwner(owner);
+		model.put("owner", owner);
 		model.put("pet", pet);
 		return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
 	}
@@ -79,36 +79,39 @@ class PetController {
 	@PostMapping("/pets/new")
 	public String processCreationForm(Owner owner, @Valid Pet pet, BindingResult result, ModelMap model) {
 		if (StringUtils.hasLength(pet.getName()) && pet.isNew()
-				&& !pets.findByOwnerIdAndName(owner.getId(), pet.getName()).isEmpty()) {
+				&& !petRepository.findByOwnerIdAndName(owner.getId(), pet.getName()).isEmpty()) {
 			result.rejectValue("name", "duplicate", "already exists");
 		}
-		pet.setOwner(owner);
+        model.put("owner", owner);
 		if (result.hasErrors()) {
 			model.put("pet", pet);
 			return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
 		} else {
-			this.pets.save(pet);
+            owner.getPets().add(pet);
+            ownerRepository.save(owner);
+//			this.petRepository.save(pet);
 			return "redirect:/owners/{ownerId}";
 		}
 	}
 
 	@GetMapping("/pets/{petId}/edit")
-	public String initUpdateForm(@PathVariable("petId") int petId, ModelMap model) {
-		var pet = this.pets.findById(petId);
+	public String initUpdateForm(@PathVariable("petId") int petId, ModelMap model,
+                                 @PathVariable("ownerId") int ownerId) {
+		var pet = this.petRepository.findById(petId);
 		model.put("pet", pet);
-		model.put("owner", this.owners.findById(pet.getOwner()));
+		model.put("owner", this.ownerRepository.findById(ownerId));
 		return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
 	}
 
 	@PostMapping("/pets/{petId}/edit")
 	public String processUpdateForm(@Valid Pet pet, BindingResult result, Owner owner, ModelMap model) {
 		if (result.hasErrors()) {
-			pet.setOwner(owner);
-			model.put("pet", pet);
+            model.put("owner", owner);
+            model.put("pet", pet);
 			return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
 		} else {
-			pet.setOwner(owner);
-			this.pets.save(pet);
+            owner.getPets().add(pet);
+            ownerRepository.save(owner);
 			return "redirect:/owners/{ownerId}";
 		}
 	}

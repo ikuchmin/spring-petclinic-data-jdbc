@@ -144,7 +144,7 @@ public class ClinicServiceTests {
 		Pet pet = new Pet();
 		pet.setName("bowser");
 		pet.setType(2);
-		pet.setOwner(owner6);
+//		pet.setOwner(owner6);
 		this.pets.save(pet);
 		// checks that id has been generated
 		assertThat(pet.getId()).isNotNull();
@@ -173,21 +173,6 @@ public class ClinicServiceTests {
 		assertThat(vet.getLastName()).isEqualTo("Douglas");
 		assertThat(vet.getNrOfSpecialties()).isEqualTo(2);
 		assertThat(vet.getSpecialties()).containsExactlyInAnyOrder(new SpecialtyRef(3L), new SpecialtyRef(2L));
-	}
-
-	@Test
-	@Transactional
-	public void shouldAddNewVisitForPet() {
-		Pet pet7 = this.pets.findById(7);
-		int found = this.visits.findByPetId(pet7.getId()).size();
-
-		Visit visit = new Visit();
-		visit.setDescription("test");
-		visit.setPetId(pet7.getId());
-		this.visits.save(visit);
-
-		assertThat(this.visits.findByPetId(pet7.getId()).size()).isEqualTo(found + 1);
-		assertThat(visit.getId()).isNotNull();
 	}
 
 	@Test

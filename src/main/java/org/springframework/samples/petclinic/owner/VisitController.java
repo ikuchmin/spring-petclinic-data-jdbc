@@ -39,14 +39,14 @@ import org.springframework.web.bind.annotation.PostMapping;
 @Controller
 class VisitController {
 
-	private final VisitRepository visits;
-	private final PetRepository pets;
-	private final OwnerRepository owners;
+	private final VisitRepository visitRepository;
+	private final PetRepository petRepository;
+	private final OwnerRepository ownerRepository;
 
-	public VisitController(VisitRepository visits, PetRepository pets, OwnerRepository owners) {
-		this.visits = visits;
-		this.pets = pets;
-		this.owners = owners;
+	public VisitController(VisitRepository visitRepository, PetRepository petRepository, OwnerRepository ownerRepository) {
+		this.visitRepository = visitRepository;
+		this.petRepository = petRepository;
+		this.ownerRepository = ownerRepository;
 	}
 
 	@InitBinder
@@ -63,29 +63,40 @@ class VisitController {
 	 * @return Pet
 	 */
 	@ModelAttribute("visit")
-	public Visit loadPetWithVisit(@PathVariable("petId") Integer petId, Map<String, Object> model) {
-		var pet = this.pets.findById(petId);
+	public Visit loadPetWithVisit(@PathVariable("petId") Integer petId,
+                                  @PathVariable("ownerId") Integer ownerId,
+                                  Map<String, Object> model) {
+		var pet = this.petRepository.findById(petId);
 		model.put("pet", pet);
-		model.put("owner", this.owners.findById(pet.getOwner()));
+		model.put("owner", this.ownerRepository.findById(ownerId));
 		Visit visit = new Visit();
 		model.put("visit", visit);
-		model.put("petVisits", this.visits.findByPetId(petId));
+		model.put("petVisits", this.visitRepository.findByPetId(petId));
 		return visit;
 	}
 
 	// Spring MVC calls method loadPetWithVisit(...) before initNewVisitForm is called
-	@GetMapping("/owners/*/pets/{petId}/visits/new")
+	@GetMapping("/owners/{ownerId}/pets/{petId}/visits/new")
 	public String initNewVisitForm(@PathVariable("petId") Long petId, Map<String, Object> model) {
 		return "pets/createOrUpdateVisitForm";
 	}
 
 	// Spring MVC calls method loadPetWithVisit(...) before processNewVisitForm is called
 	@PostMapping("/owners/{ownerId}/pets/{petId}/visits/new")
-	public String processNewVisitForm(@Valid Visit visit, BindingResult result) {
+	public String processNewVisitForm(@Valid Visit visit, BindingResult result,
+                                      @PathVariable("ownerId") Integer ownerId,
+                                      @PathVariable("petId") Integer petId) {
 		if (result.hasErrors()) {
 			return "pets/createOrUpdateVisitForm";
 		} else {
-			this.visits.save(visit);
+            Owner owner = ownerRepository.findById(ownerId);
+            Pet pet = owner.getPets().stream()
+                .filter(p -> p.getId().equals(petId))
+                .findAny().orElseThrow();
+            pet.getVisits().add(visit);
+
+            ownerRepository.save(owner);
+
 			return "redirect:/owners/{ownerId}";
 		}
 	}

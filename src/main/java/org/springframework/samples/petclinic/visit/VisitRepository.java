@@ -33,13 +33,6 @@ import org.springframework.data.repository.query.Param;
  */
 public interface VisitRepository extends Repository<Visit, Integer> {
 
-	/**
-	 * Save a <code>Visit</code> to the data store, either inserting or updating it.
-	 *
-	 * @param visit the <code>Visit</code> to save
-	 */
-	void save(Visit visit) throws DataAccessException;
-
 	@Query("select * from visit where pet_id = :petId")
 	List<Visit> findByPetId(@Param("petId") Integer petId);
 }

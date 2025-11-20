@@ -16,10 +16,15 @@
 package org.springframework.samples.petclinic.owner;
 
 import java.time.LocalDate;
+import java.util.LinkedHashSet;
+import java.util.Set;
+
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Column;
+import org.springframework.data.relational.core.mapping.MappedCollection;
 import org.springframework.data.relational.core.mapping.Table;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.samples.petclinic.visit.Visit;
 
 /**
  * Simple business object representing a pet.
@@ -43,10 +48,18 @@ public class Pet {
 	@Column("type_id")
 	private Integer type;
 
-	@Column("owner_id")
-	private Integer owner;
+    @MappedCollection(idColumn = "pet_id")
+    private Set<Visit> visits = new LinkedHashSet<>();
 
-	public void setBirthDate(LocalDate birthDate) {
+    public Set<Visit> getVisits() {
+        return visits;
+    }
+
+    public void setVisits(Set<Visit> visits) {
+        this.visits = visits;
+    }
+
+    public void setBirthDate(LocalDate birthDate) {
 		this.birthDate = birthDate;
 	}
 
@@ -60,14 +73,6 @@ public class Pet {
 
 	public void setType(Integer type) {
 		this.type = type;
-	}
-
-	public Integer getOwner() {
-		return this.owner;
-	}
-
-	public void setOwner(Owner owner) {
-		this.owner = owner.getId();
 	}
 
 	public boolean isNew() {
@@ -92,7 +97,6 @@ public class Pet {
 
 	@Override
 	public String toString() {
-		return "Pet{" + "id=" + id + ", name='" + name + '\'' + ", birthDate=" + birthDate + ", type=" + type + ", owner="
-				+ owner + '}';
+		return "Pet{" + "id=" + id + ", name='" + name + '\'' + ", birthDate=" + birthDate + ", type=" + type + '}';
 	}
 }

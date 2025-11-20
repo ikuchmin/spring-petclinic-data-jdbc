@@ -21,7 +21,9 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.MappedCollection;
 import org.springframework.data.relational.core.mapping.Table;
 
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 
 /**
@@ -55,10 +57,18 @@ public class Owner {
 	@Digits(fraction = 0, integer = 10)
 	private String telephone;
 
-    @MappedCollection
-    private List<Pet> pets;
+    @MappedCollection(idColumn = "owner_id")
+    private Set<Pet> pets = new LinkedHashSet<>();
 
-	public Integer getId() {
+    public Set<Pet> getPets() {
+        return pets;
+    }
+
+    public void setPets(Set<Pet> pets) {
+        this.pets = pets;
+    }
+
+    public Integer getId() {
 		return id;
 	}
 
