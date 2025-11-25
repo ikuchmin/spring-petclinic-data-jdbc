@@ -47,7 +47,7 @@ INSERT INTO pet (id, name, birth_date, type_id, owner_id) VALUES (11, 'Freddy', 
 INSERT INTO pet (id, name, birth_date, type_id, owner_id) VALUES (12, 'Lucky', '2000-06-24', 2, 10) ON CONFLICT DO NOTHING;
 INSERT INTO pet (id, name, birth_date, type_id, owner_id) VALUES (13, 'Sly', '2002-06-08', 1, 10) ON CONFLICT DO NOTHING;
 
-INSERT INTO visit (id, pet_id, date, description) VALUES (1, 7, '2010-03-04', 'rabies shot') ON CONFLICT DO NOTHING;
+INSERT INTO visit (id, pet_id, date, description) VALUES (1, 1, '2010-03-04', 'rabies shot') ON CONFLICT DO NOTHING;
 INSERT INTO visit (id, pet_id, date, description) VALUES (2, 8, '2011-03-04', 'rabies shot') ON CONFLICT DO NOTHING;
 INSERT INTO visit (id, pet_id, date, description) VALUES (3, 8, '2009-06-04', 'neutered') ON CONFLICT DO NOTHING;
 INSERT INTO visit (id, pet_id, date, description) VALUES (4, 7, '2008-09-04', 'spayed') ON CONFLICT DO NOTHING;
