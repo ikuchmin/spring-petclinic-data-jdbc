@@ -18,6 +18,7 @@ package org.springframework.samples.petclinic;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.data.jdbc.repository.config.EnableJdbcAuditing;
+import org.springframework.scheduling.annotation.EnableAsync;
 
 /**
  * PetClinic Spring Boot Application.
@@ -26,6 +27,8 @@ import org.springframework.data.jdbc.repository.config.EnableJdbcAuditing;
  *
  */
 @SpringBootApplication
+@EnableJdbcAuditing
+@EnableAsync
 public class PetClinicApplication {
 
 	public static void main(String[] args) {
