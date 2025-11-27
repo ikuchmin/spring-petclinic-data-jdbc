@@ -12,4 +12,8 @@ public interface ProductMapper {
     ProductDto toProductDto(Product product);
 
     Product updateWithNull(ProductDto productDto, @MappingTarget Product product);
+
+    Product toEntity(org.springframework.samples.petclinic.order.OrderExtendedDto.OrderItemDto.ProductDto productDto);
+
+    org.springframework.samples.petclinic.order.OrderExtendedDto.OrderItemDto.ProductDto toProductDto1(Product product);
 }

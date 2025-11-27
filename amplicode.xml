@@ -8,6 +8,7 @@
     <exclude-change idName="fk_pet_on_owner" tagName="dropForeignKeyConstraint" />
     <exclude-change idName="FK_PET_ON_OWNER" tagName="addForeignKeyConstraint" />
     <exclude-change idName="IDX_PET_ON_OWNER" tagName="createIndex" />
+    <exclude-change idName="fk_pet_on_type" tagName="dropForeignKeyConstraint" />
   </component>
   <component name="AmplicodePersistenceUnitSettings">
     <persistence-units>
