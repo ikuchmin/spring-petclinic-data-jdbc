@@ -8,4 +8,6 @@
     <include file="/db/changelog/postgres/2025/01/20-01-add_owner.xml"/>
     <include file="/db/changelog/postgres/2025/01/20-02-add_vet.xml"/>
     <include file="/db/changelog/postgres/2025/01/20-03-add_visit_and_products.xml"/>
+    <include file="db/changelog/postgres/2025/11/26-01-add_order_and_items.xml"/>
+    <include file="db/changelog/postgres/2025/11/26-01-payment_and_statuses.xml"/>
 </databaseChangeLog>
